@@ -98,7 +98,15 @@ pushAll() {
 	for r in "$@"; do
 		git remote | grep -qx "$r" || continue
 		git push "$r" --all --force || fail "$PWD: push $r"
-		git push "$r" --tags || fail "$PWD: push tags $r"
+		if [[ $r == github ]]; then
+			# GitHub returns a 500 for a bulk push of every tag; send recent ones
+			mapfile -t recent < <(git for-each-ref --format="%(refname:short)" \
+				--sort=-creatordate --count=50 refs/tags)
+			((${#recent[@]})) && { git push "$r" "${recent[@]/#/refs/tags/}" ||
+				fail "$PWD: push tags $r"; }
+		else
+			git push "$r" --tags || fail "$PWD: push tags $r"
+		fi
 	done
 }
 
