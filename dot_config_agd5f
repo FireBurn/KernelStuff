@@ -1529,7 +1529,6 @@ CONFIG_DMIID=y
 CONFIG_DMI_SCAN_MACHINE_NON_EFI_FALLBACK=y
 # CONFIG_FW_CFG_SYSFS is not set
 CONFIG_SYSFB=y
-CONFIG_SYSFB_SIMPLEFB=y
 # CONFIG_COREBOOT_FIRMWARE is not set
 
 #
@@ -3103,7 +3102,9 @@ CONFIG_DRM_PANEL=y
 #
 # Drivers for system framebuffers
 #
+# CONFIG_DRM_EFIDRM is not set
 # CONFIG_DRM_SIMPLEDRM is not set
+# CONFIG_DRM_VESADRM is not set
 # end of Drivers for system framebuffers
 
 # CONFIG_DRM_APPLETBDRM is not set
